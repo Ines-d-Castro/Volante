@@ -1,0 +1,22 @@
+import fs from 'node:fs';
+const p='work/imt-b-candidate-bank.json';
+const candidate=JSON.parse(fs.readFileSync(p,'utf8'));
+const q37=candidate.questions.find(q=>q.id==='imt-g1-p6-q2');
+q37.explanation='O sinal B9a indica um entroncamento com via sem prioridade: os condutores que vêm dessa via devem ceder passagem. RST, artigo 21.º.';
+q37.answerSource={publisher:'Diário da República',url:'https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar/1998-169035729-182781668'};
+const q59=candidate.questions.find(q=>q.id==='imt-g1-p9-q3');
+q59.explanation='A placa “veículo longo” assinala veículos ou conjuntos com comprimento total superior a 12 m. Portaria n.º 851/94, n.º 20.';
+q59.answerSource={publisher:'Diário da República',url:'https://diariodarepublica.pt/dr/detalhe/portaria/851-1994-604454'};
+fs.writeFileSync(p,JSON.stringify(candidate),'utf8');
+const cp=JSON.parse(fs.readFileSync('questions.json','utf8'));
+for(const q of cp.questions){if(q.id==='imt-g1-p6-q2'){q.explanation=q37.explanation;q.answerSource=q37.answerSource}if(q.id==='imt-g1-p9-q3'){q.explanation=q59.explanation;q.answerSource=q59.answerSource}}
+fs.writeFileSync('questions.json',JSON.stringify(cp,null,2)+'\n','utf8');
+const runtime=cp.questions.map(q=>({id:q.id,topic:q.topic,q:q.prompt,a:q.options.map(o=>o.text),ok:q.options.findIndex(o=>o.id===q.correctOptionId),why:q.explanation,image:q.image,imageAlt:q.imageAlt,imageCredit:q.imageCredit,questionSource:q.questionSource.url,answerSource:q.answerSource?.url??null}));
+fs.writeFileSync('questions-imt-b.js',`window.VOLANTE_BANK = ${JSON.stringify(runtime)};\n`,'utf8');
+let doc=fs.readFileSync('BANCO-DE-PERGUNTAS.md','utf8');
+doc=doc.replace('A aplicação sorteia as 30 perguntas da seleção validada, com imagens, cronómetro de 30 minutos, correção, explicação e resultado de aprovação/reprovação.','A aplicação sorteia 30 perguntas entre as 54 perguntas atualmente validadas, com imagens, cronómetro de 30 minutos, correção, explicação e resultado de aprovação/reprovação.');
+doc=doc.replace('`questions-imt-b.js`: banco ativo de 30 perguntas com gabarito e explicação.','`questions-imt-b.js`: banco ativo de 54 perguntas com gabarito e explicação.');
+doc=doc.replace('Só 30 candidatos têm resposta preenchida nesta extração; os restantes estão sem gabarito e não podem entrar num teste corrigido automaticamente.','54 candidatos têm resposta e explicação validadas nesta fase; os restantes continuam sem gabarito e não entram no teste corrigido automaticamente.');
+doc=doc.replace('`assets/imt/`: recortes das imagens oficiais correspondentes às 30 perguntas ativas.','`assets/imt/` e `assets/imt-bank/`: recortes oficiais associados às perguntas ativas e candidatas.');
+fs.writeFileSync('BANCO-DE-PERGUNTAS.md',doc,'utf8');
+console.log(JSON.stringify({active:runtime.length,keyedCandidates:candidate.questions.filter(q=>q.answerStatus==='verified'||q.answerStatus==='reviewed').length,untouched:candidate.questions.filter(q=>q.correctOptionId===null).length}));

@@ -1,0 +1,928 @@
+/*
+  VOLANTE — FOLHA DE ESTILOS
+  Abordagem mobile-first:
+  1. As regras fora de @media são a versão base para telemóveis.
+  2. Os blocos @media (min-width: ...) acrescentam espaço e colunas
+     quando o ecrã é suficientemente largo.
+  3. Os nomes de classes e IDs correspondem aos usados em index.html.
+*/
+
+/* PALETA E VALORES PARTILHADOS
+   Variáveis CSS guardam cores e sombras num só lugar. Assim, para mudar
+   a cor principal do site, basta alterar --green em vez de procurar cada uso. */
+:root {
+  --ink: #172b25;       /* Cor principal do texto. */
+  --muted: #75817b;     /* Cor do texto secundário. */
+  --green: #1d6b52;     /* Cor principal da marca e dos botões. */
+  --green-dark: #15523f;/* Cor do botão ao passar o rato por cima. */
+  --lime: #dafa78;      /* Cor clara usada no símbolo da marca. */
+  --paper: #f6f7f2;     /* Fundo geral da página. */
+  --white: #fff;        /* Branco reutilizado em cartões e botões. */
+  --line: #e6e9e2;      /* Cor de linhas e contornos suaves. */
+  --red: #c44939;       /* Cor usada para indicar erro ou alerta. */
+  --shadow: 0 12px 32px #1c37200b; /* Sombra subtil dos cartões. */
+}
+
+/* BASE GLOBAL
+   Faz a largura e altura dos elementos incluírem padding e contorno.
+   Evita que acrescentar espaçamento torne um elemento maior do que o esperado. */
+* {
+  box-sizing: border-box;
+}
+
+/* Estilo base de toda a página: remove a margem padrão do navegador,
+   define o fundo, a cor do texto e uma fonte legível com alternativas. */
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Faz os botões usarem a mesma tipografia do site e mostra a mão
+   para indicar que podem ser clicados. */
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Indica visualmente qual botão ou link está selecionado quando a pessoa
+   navega com Tab no teclado. :focus-visible aparece apenas quando faz sentido. */
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #82a84e;
+  outline-offset: 3px;
+}
+
+/* CONTENTOR PRINCIPAL
+   Centraliza o conteúdo e limita a largura em ecrãs grandes.
+   No telemóvel usa margens laterais menores para aproveitar o espaço. */
+.shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px 18px 45px;
+}
+
+/* CABEÇALHO
+   Alinha o logótipo à esquerda e a mensagem à direita.
+   A mensagem auxiliar fica escondida por padrão em ecrãs pequenos. */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 35px;
+}
+
+/* Agrupa o símbolo e o nome da marca numa linha. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;             /* Espaço entre o símbolo e o nome. */
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.7px;/* Aproxima ligeiramente as letras do logótipo. */
+}
+
+/* Quadrado verde que contém a seta da marca. Grid centra a seta
+   na horizontal e na vertical. */
+.logo {
+  display: grid;
+  width: 37px;
+  height: 37px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--green);
+  color: var(--lime);
+  font-size: 19px;
+}
+
+/* Texto pequeno do lado direito do cabeçalho; aparece em ecrãs maiores. */
+.topnote {
+  display: none;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* GRELHA DA PÁGINA INICIAL
+   No telemóvel, o conteúdo principal e a barra lateral ficam empilhados.
+   A segunda coluna só é criada no breakpoint de computador, mais abaixo. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+/* Pequeno título em maiúsculas usado para identificar secções. */
+.eyebrow {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+/* Título principal da página inicial. clamp() aumenta o tamanho
+   gradualmente conforme aumenta a largura do ecrã. */
+h1 {
+  max-width: 630px;
+  margin: 12px 0 15px;
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1.04;
+  letter-spacing: -2.8px;
+}
+
+/* Parágrafo introdutório: largura limitada para não criar linhas
+   demasiado compridas e facilitar a leitura. */
+.intro {
+  max-width: 580px;
+  margin: 0 0 26px;
+  color: #637169;
+  font-size: 15px;
+}
+
+/* Etiqueta arredondada que identifica a categoria de condução. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #e8eddf;
+  color: #466151;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* O HTML tem um <i> vazio dentro da etiqueta. Este CSS transforma-o
+   num pequeno ponto verde decorativo. */
+.tag i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #83ad54;
+}
+
+/* Cartão branco reutilizado em diferentes partes do site. */
+.card {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+/* Cartão que contém as métricas e o botão para começar o treino. */
+.start-card {
+  margin-top: 27px;
+  padding: 24px;
+}
+
+/* Mostra as três métricas lado a lado: tempo, número de perguntas e erros. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 20px;
+}
+
+/* Fundo e espaçamento de cada métrica individual. */
+.stat {
+  min-width: 0;
+  padding: 11px;
+  border-radius: 14px;
+  background: #f7f8f4;
+}
+
+/* Valor principal da métrica, por exemplo “30 min”. */
+.stat b {
+  display: block;
+  font-size: 17px;
+  letter-spacing: -0.7px;
+}
+
+/* Explicação menor que aparece por baixo do valor. */
+.stat span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Botão verde principal usado para começar e avançar no teste.
+   flex centra o texto e a seta; width 100% ocupa o cartão disponível. */
+.primary {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--green);
+  color: var(--white);
+  font-weight: 750;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+/* Resposta visual ao rato: escurece o botão e levanta-o ligeiramente. */
+.primary:hover {
+  transform: translateY(-1px);
+  background: var(--green-dark);
+}
+
+/* Nota que esclarece que a versão atual é uma demonstração. */
+.disclaimer {
+  margin-top: 14px;
+  color: #7a857c;
+  font-size: 11px;
+}
+
+/* Espaço antes da secção que explica as regras do exame. */
+.home-details {
+  margin-top: 24px;
+}
+
+/* Título da secção das regras. */
+.home-details h2 {
+  margin: 0 0 9px;
+  font-size: 23px;
+  letter-spacing: -0.7px;
+}
+
+/* Texto explicativo das regras do exame. */
+.home-details p {
+  margin: 0 0 18px;
+  color: #66746b;
+}
+
+/* No telemóvel, cada regra aparece numa linha própria para facilitar a leitura. */
+.rules {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 17px 0;
+}
+
+/* Cartão individual de uma regra: perguntas, duração ou nota de aprovação. */
+.rule {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--white);
+}
+
+/* Nome curto da regra, por exemplo “30 perguntas”. */
+.rule b {
+  display: block;
+  font-size: 15px;
+}
+
+/* Complemento explicativo da regra. */
+.rule span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Caixa que explica a relação do site com o IMT e aponta para fontes. */
+.about-source {
+  margin-top: 18px;
+  padding: 21px;
+  border-radius: 17px;
+  background: #eef1e8;
+}
+
+/* Texto dentro da caixa de fontes. */
+.about-source p {
+  margin: 8px 0;
+  color: #637169;
+  font-size: 13px;
+}
+
+/* Links para as perguntas do IMT e para o regulamento. */
+.about-source a,
+.source a {
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* BARRA LATERAL DE FUNCIONALIDADES
+   No telemóvel aparece abaixo da apresentação. */
+.side {
+  padding: 10px 0;
+}
+
+/* Título da lista de funcionalidades. */
+.side h3 {
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+
+/* Cada funcionalidade é uma linha com ícone e duas linhas de texto. */
+.feature {
+  display: flex;
+  gap: 13px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Remove o separador da última funcionalidade da lista. */
+.feature:last-child {
+  border: 0;
+}
+
+/* Quadrado arredondado que serve de fundo aos ícones da lista. */
+.ico {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  place-items: center;
+  border-radius: 11px;
+  background: #e9efdf;
+  color: var(--green);
+  font-size: 16px;
+}
+
+/* Faz tanto o título como a descrição ocuparem linhas separadas. */
+.feature b,
+.feature span {
+  display: block;
+}
+
+/* Título da funcionalidade, como “Feedback imediato”. */
+.feature b {
+  font-size: 13px;
+}
+
+/* Descrição curta da funcionalidade. */
+.feature span {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Caixa de nota sobre as perguntas de demonstração e link para o IMT. */
+.source {
+  margin-top: 25px;
+  padding: 17px;
+  border-radius: 15px;
+  background: #eef1e8;
+  color: #637169;
+  font-size: 12px;
+}
+
+/* ESCONDER E MOSTRAR ECRÃS
+   O JavaScript adiciona ou remove a classe hide para alternar entre
+   a página inicial, o teste e os resultados. !important garante que
+   display:none prevalece sobre outros estilos de apresentação. */
+.hide {
+  display: none !important;
+}
+
+/* O teste ocupa toda a largura da grelha quando é mostrado. */
+.quiz {
+  grid-column: 1 / -1;
+}
+
+/* Linha superior do teste: categoria à esquerda, cronómetro à direita. */
+.quizhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* No cabeçalho do teste, a etiqueta fica branca com contorno. */
+.quizhead .tag {
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+/* Cronómetro com números alinhados para não saltarem quando mudam. */
+.timer {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  font-size: 17px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* O JavaScript acrescenta warn quando faltam menos de cinco minutos. */
+.timer.warn {
+  border-color: #f0cbc6;
+  color: var(--red);
+}
+
+/* Barra de progresso e contador de perguntas na mesma linha. */
+.progressrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* Fundo cinzento da barra de progresso. overflow:hidden mantém
+   o preenchimento verde dentro das extremidades arredondadas. */
+.progress {
+  height: 6px;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e5e9e1;
+}
+
+/* Parte verde da barra. O JavaScript altera a sua largura conforme avança. */
+.bar {
+  width: 0;
+  height: 100%;
+  background: #82a84e;
+  transition: width 300ms ease;
+}
+
+/* Contador, por exemplo “4 / 12”. */
+.qcount {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* No telemóvel, pergunta e progresso ficam numa só coluna.
+   A segunda coluna do painel surge apenas em ecrãs largos. */
+.quizgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+/* Cartão onde aparece o enunciado, opções e explicação. */
+.question {
+  min-height: 320px;
+  padding: 22px;
+}
+
+/* Nome do tema da pergunta, como “Velocidade” ou “Prioridade”. */
+.qtopic {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+/* Enunciado da pergunta. */
+.question h2 {
+  margin: 11px 0 23px;
+  font-size: 21px;
+  line-height: 1.3;
+  letter-spacing: -0.7px;
+}
+
+/* Empilha as alternativas com espaço entre cada botão. */
+.answers {
+  display: grid;
+  gap: 10px;
+}
+
+/* Botão de uma alternativa. Alinha a letra e o texto à esquerda. */
+.answer {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 16px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--white);
+  color: var(--ink);
+  text-align: left;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+/* Realce ao passar o rato por uma resposta ainda disponível. */
+.answer:hover:not(:disabled) {
+  border-color: #9bb58a;
+  background: #fbfcf9;
+}
+
+/* Depois de responder, o JavaScript desativa as alternativas; o cursor
+   deixa de sugerir que ainda se pode escolher outra opção. */
+.answer:disabled {
+  cursor: default;
+}
+
+/* Pequeno quadrado com a letra A, B ou C de cada alternativa. */
+.letter {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Resposta correta: fundo e contorno verdes. */
+.answer.correct {
+  border-color: #8cb984;
+  background: #f0f7ed;
+}
+
+/* A letra da resposta correta recebe um fundo verde mais forte. */
+.answer.correct .letter {
+  border-color: #438342;
+  background: #438342;
+  color: var(--white);
+}
+
+/* Resposta escolhida que estava errada: fundo e contorno avermelhados. */
+.answer.wrong {
+  border-color: #e4a198;
+  background: #fff4f2;
+}
+
+/* A letra da resposta errada recebe um fundo vermelho. */
+.answer.wrong .letter {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--white);
+}
+
+/* Caixa de feedback que aparece depois de escolher uma alternativa. */
+.explain {
+  margin-top: 15px;
+  padding: 14px 16px;
+  border-radius: 13px;
+  font-size: 13px;
+}
+
+/* Cor do feedback quando a resposta está certa. */
+.explain.good {
+  background: #f0f7ed;
+  color: #365a35;
+}
+
+/* Cor do feedback quando a resposta está errada. */
+.explain.bad {
+  background: #fff3f0;
+  color: #824238;
+}
+
+/* Linha inferior do cartão da pergunta: saltar ou avançar. */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Botão discreto usado para saltar uma pergunta. */
+.textbtn {
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Botão seguinte não ocupa a largura toda como o botão inicial. */
+.next {
+  width: auto;
+  padding: 12px 19px;
+}
+
+/* Painel de contagem, mostrado à direita do teste em ecrãs largos. */
+.sidebox {
+  display: none;
+  height: max-content;
+  padding: 21px;
+}
+
+/* Título do painel de progresso. */
+.sidebox h3 {
+  margin: 0 0 15px;
+}
+
+/* Linha com o nome da contagem à esquerda e o número à direita. */
+.scoreline {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+/* Os rótulos da contagem usam texto secundário. */
+.scoreline span {
+  color: var(--muted);
+}
+
+/* Mantém os algarismos alinhados quando o contador muda. */
+.scoreline b {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Grelha de pequenos botões numerados para saltar entre perguntas. */
+.dots {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 17px;
+}
+
+/* Botão de navegação de cada pergunta. */
+.dot {
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: #f0f2ed;
+  color: #748078;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+/* Contorno da pergunta que está selecionada neste momento. */
+.dot.active {
+  outline: 2px solid var(--green);
+  background: var(--white);
+  color: var(--green);
+}
+
+/* Fundo verde pálido para perguntas respondidas corretamente. */
+.dot.ok {
+  background: #e2f0dc;
+  color: #356c37;
+}
+
+/* Fundo vermelho pálido para perguntas respondidas incorretamente. */
+.dot.no {
+  background: #fae3df;
+  color: #a24338;
+}
+
+/* RESULTADOS E REVISÃO
+   O painel ocupa a largura completa da grelha quando o teste termina. */
+.result {
+  grid-column: 1 / -1;
+  padding: 23px;
+}
+
+/* Primeira linha dos resultados: resumo à esquerda, círculo à direita. */
+.resulttop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Título principal da mensagem de resultado. */
+.result h2 {
+  margin: 6px 0;
+  font-size: 28px;
+  letter-spacing: -1.3px;
+}
+
+/* Texto secundário com o total de respostas e duração do treino. */
+.resultdesc {
+  color: var(--muted);
+}
+
+/* Círculo que apresenta a percentagem. --pct é definido pelo JavaScript
+   para controlar quanto do círculo fica verde. */
+.ring {
+  position: relative;
+  display: grid;
+  width: 84px;
+  height: 84px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(#84a850 var(--pct), #edf0e9 0);
+}
+
+/* Círculo branco interior que cria o aspeto de anel em vez de disco. */
+.ring::after {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: var(--white);
+  content: "";
+}
+
+/* Coloca a percentagem por cima do círculo interior. */
+.ring b {
+  position: relative;
+  z-index: 1;
+  font-size: 18px;
+}
+
+/* Três cartões de totais: certas, erradas e sem resposta. */
+.resultstats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 26px 0;
+}
+
+/* Dá mais espaço interno aos cartões de resultados. */
+.resultstats .stat {
+  padding: 12px;
+}
+
+/* Linha que introduz a secção de revisão das perguntas. */
+.reviewTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 28px 0 13px;
+}
+
+/* Remove a margem padrão do título dentro da linha de revisão. */
+.reviewTitle h3 {
+  margin: 0;
+}
+
+/* Cartão de revisão de uma pergunta, repetido pelo JavaScript. */
+.reviewItem {
+  margin: 10px 0;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+/* Identificação pequena do número e tema da pergunta. */
+.reviewItem .small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Enunciado dentro de cada cartão de revisão. */
+.reviewItem h4 {
+  margin: 6px 0 11px;
+  font-size: 15px;
+}
+
+/* Resposta dada, resposta correta e explicação. */
+.reviewItem p {
+  margin: 5px 0;
+  color: #66746b;
+  font-size: 13px;
+}
+
+/* Cor para a resposta certa na revisão. */
+.reviewItem .right {
+  color: #38703b;
+}
+
+/* Cor para uma resposta errada na revisão. */
+.reviewItem .wrong {
+  color: #a8493e;
+}
+
+/* Botões de refazer e rever resultados aparecem em coluna no telemóvel. */
+.resultbuttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Os botões no fim dos resultados ocupam toda a largura disponível. */
+.resultbuttons .primary,
+.resultbuttons .secondary {
+  width: 100%;
+}
+
+/* Botão secundário branco, usado para saltar para a revisão. */
+.secondary {
+  padding: 13px 17px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 750;
+}
+
+/* Nota final sobre o caráter demonstrativo das perguntas. */
+.notice {
+  margin-top: 18px;
+  color: #7a857c;
+  font-size: 11px;
+}
+
+/* TABLETS E ECRÃS MÉDIOS
+   A partir de 481px há espaço para mostrar as regras em três colunas,
+   voltar a apresentar a nota do cabeçalho e alinhar os botões dos resultados. */
+@media (min-width: 481px) {
+  .topnote {
+    display: block;
+  }
+
+  .intro {
+    font-size: 17px;
+  }
+
+  .stats {
+    gap: 10px;
+  }
+
+  .stat {
+    padding: 14px;
+  }
+
+  .stat b {
+    font-size: 20px;
+  }
+
+  .rules {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .question h2 {
+    font-size: 25px;
+  }
+
+  .resultbuttons {
+    flex-direction: row;
+  }
+
+  .resultbuttons .primary,
+  .resultbuttons .secondary {
+    width: auto;
+  }
+
+  .resultstats {
+    gap: 12px;
+  }
+
+  .resultstats .stat {
+    padding: 18px;
+  }
+}
+
+/* COMPUTADOR
+   A partir de 821px o conteúdo principal e a barra lateral ficam lado a lado.
+   No teste também aparece o painel de progresso. */
+@media (min-width: 821px) {
+  .shell {
+    padding: 28px 32px 60px;
+  }
+
+  .top {
+    margin-bottom: 50px;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 56px;
+  }
+
+  .side {
+    padding-top: 12px;
+  }
+
+  .quizgrid {
+    grid-template-columns: minmax(0, 1fr) 250px;
+  }
+
+  .sidebox {
+    display: block;
+  }
+
+  .question {
+    padding: 30px;
+  }
+
+  .result {
+    padding: 32px;
+  }
+
+  .resulttop {
+    align-items: flex-start;
+  }
+
+  .result h2 {
+    font-size: 34px;
+  }
+}
+
+/* ACESSIBILIDADE
+   Se o sistema operativo indicar preferência por movimento reduzido,
+   encurta as transições e animações para evitar efeitos excessivos. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

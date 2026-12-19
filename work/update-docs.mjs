@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+let html = fs.readFileSync('index.html', 'utf8');
+html = html.replace('As respostas ainda estão em validação: as que não têm gabarito confirmado não serão contadas como certas ou erradas.', 'O filtro da categoria B e os gabaritos ainda estão em validação. Perguntas sem resposta confirmada não serão contadas como certas ou erradas.');
+html = html.replace('Cada tentativa escolhe 30 perguntas aleatórias do banco extraído dos PDFs do IMT. As explicações estão desativadas nesta fase; perguntas sem gabarito confirmado ficam como “por validar”.', 'Cada tentativa escolhe 30 perguntas aleatórias do banco extraído dos PDFs do IMT. O filtro da categoria B é preliminar e as explicações estão desativadas; perguntas sem gabarito confirmado ficam como “por validar”.');
+fs.writeFileSync('index.html', html, 'utf8');
+let doc = fs.readFileSync('BANCO-DE-PERGUNTAS.md', 'utf8');
+doc = doc.replace('A aplicação apresenta 30 perguntas transcritas dos PDFs oficiais, imagens recortadas das páginas de origem, 30 minutos e aprovação com 27 certas.', 'A aplicação sorteia 30 perguntas do banco candidato extraído dos PDFs oficiais, com imagens, cronómetro de 30 minutos e revisão final. As explicações estão ocultas nesta fase; perguntas sem gabarito não são contabilizadas como certas ou erradas.');
+doc = doc.replace('`questions-imt-b.js`: versão carregada pelo navegador, derivada do catálogo JSON.', '`questions-imt-candidates.js`: banco candidato carregado pelo navegador, derivado da extração em lote.');
+doc = doc.replace('`assets/imt/`: recortes das imagens oficiais correspondentes às 30 perguntas ativas.', '`assets/imt-bank/`: 3.912 recortes das páginas oficiais associados às perguntas candidatas.');
+doc = doc.replace('Os 3.912 registos são um filtro automático preliminar por categoria B, não um banco confirmado nem equivalente ao Bom Condutor.', 'Os 3.912 registos são um filtro automático preliminar por categoria B, não um banco confirmado nem equivalente ao Bom Condutor. O teste sorteia perguntas deste conjunto.');
+fs.writeFileSync('BANCO-DE-PERGUNTAS.md', doc, 'utf8');
